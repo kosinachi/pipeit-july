@@ -10,21 +10,21 @@ The app is simple on purpose, because the real project is the pipeline behind it
 Node.js 22, Express, Git, GitHub Actions, Render.
 
 ## Run locally
-'npm ci'
-'npm start'
+npm ci
+npm start
 Then open http://localhost:3000 in a browser.
 
 ## Run tests
-'npm test'
+npm test
 
 There are three tests. They check the add() function, the /health page and the /version page.t
 
 ## CI/CD pipeline
 The pipeline is in .github/workflows/ci.yml. It runs when I push to main, when I open or update a pull request into main, or when I start it by hand from the Actions tab.
 
-'Push to main:   test -> package -> deploy (and verify)'
-P'ull request:   test -> package -> stop'
-'Failed test:    test -> stop'
+Push to main:   test -> package -> deploy (and verify)
+Pull request:   test -> package -> stop
+Failed test:    test -> stop
 Test installs the app and runs the three tests.
 Package puts the app in a ZIP file, which GitHub keeps for 14 days. Render doesn't use this ZIP. It builds from my commit instead, so the ZIP is a record of what passed.
 Deploy asks Render to publish the exact commit that was tested. It then keeps checking /version until the live site shows that same commit, and finally checks that the pages open.
