@@ -10,8 +10,10 @@ The app is simple on purpose, because the real project is the pipeline behind it
 Node.js 22, Express, Git, GitHub Actions, Render.
 
 ## Run locally
-npm ci 
-npm start 
+npm ci
+
+npm start
+
 Then open http://localhost:3000 in a browser.
 
 ## Run tests
